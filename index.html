@@ -15,8 +15,9 @@
       --purple-soft: rgba(183, 124, 255, 0.35);
       --purple-mid: #4a1c7a;
       --lavender: #e4c1ff;
+      --moon-white: #f7ecff;
       --pink-ribbon: #ff8cd9;
-      --star-gold: #ffe885;
+      --cyan-star: #a8f5ff;
       --text-main: #f6ecff;
       --text-muted: #c9b2e6;
     }
@@ -161,17 +162,17 @@
       background: #b9369d;
     }
 
-    .pixel-btn.gold {
-      background: #d99b1e;
-      border-color: #fff3b8;
-      color: #160626;
+    .pixel-btn.lavender {
+      background: #6b2fa0;
+      border-color: var(--cyan-star);
+      color: #fff;
     }
 
-    .pixel-btn.gold:hover {
-      background: #eeb02c;
+    .pixel-btn.lavender:hover {
+      background: #813cc0;
     }
 
-    /* Framed Pixel Art Showcase Banners (pixelart1–4.jpg) */
+    /* Framed Pixel Art Showcase Banners (pixelart2–4.jpg) */
     .pixelart-showcase {
       margin: 0 auto 40px;
       max-width: 860px;
@@ -212,7 +213,7 @@
       padding: 60px 20px 80px;
       background-color: #0e041c;
       background-image:
-        radial-gradient(circle at 50% 40%, rgba(36, 10, 68, 0.35), rgba(9, 3, 17, 0.88) 80%),
+        radial-gradient(circle at 50% 42%, rgba(36, 10, 68, 0.3), rgba(9, 3, 17, 0.86) 80%),
         url('pixelart1.jpg');
       background-size: cover;
       background-position: center;
@@ -220,94 +221,83 @@
     }
 
     .hero-inner {
-      max-width: 900px;
+      max-width: 880px;
       width: 100%;
       margin: 0 auto;
-    }
-
-    .hero-eyebrow {
-      display: inline-block;
-      font-family: 'Press Start 2P', monospace;
-      font-size: clamp(9px, 1.5vw, 11px);
-      color: var(--star-gold);
-      letter-spacing: 2px;
-      padding: 10px 18px;
-      background: rgba(14, 4, 28, 0.72);
-      border: 2px solid rgba(255, 232, 133, 0.45);
-      margin-bottom: 28px;
     }
 
     .hero-heading {
       font-family: 'Press Start 2P', monospace;
       font-size: clamp(20px, 3.8vw, 34px);
-      color: #fff;
+      color: var(--lavender);
       text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.85);
-      letter-spacing: 2px;
-      margin-bottom: 12px;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
     }
 
     .hero-year {
       font-family: 'Press Start 2P', monospace;
       font-size: clamp(54px, 12vw, 112px);
       line-height: 1.1;
-      color: var(--star-gold);
+      color: var(--moon-white);
       text-shadow:
-        6px 6px 0 #2b094f,
-        0 0 38px rgba(255, 140, 217, 0.45);
+        6px 6px 0 #3a0f6b,
+        0 0 34px rgba(228, 193, 255, 0.55),
+        0 0 60px rgba(255, 140, 217, 0.35);
       margin-bottom: 18px;
-      letter-spacing: 4px;
+      letter-spacing: 5px;
     }
 
     .hero-dedication {
       font-size: clamp(28px, 4vw, 40px);
       color: var(--pink-ribbon);
       text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.85);
-      margin-bottom: 42px;
+      margin-bottom: 34px;
     }
 
-    /* Grand Countdown Clock */
+    /* Compact, Elegant Countdown Clock */
     .countdown-wrap {
-      max-width: 740px;
-      margin: 0 auto 40px;
-      padding: 26px 22px;
-      background: rgba(14, 5, 28, 0.76);
+      max-width: 520px;
+      margin: 0 auto 38px;
+      padding: 18px 18px;
+      background: rgba(14, 5, 28, 0.72);
       border: 2px solid var(--purple-soft);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(8px);
     }
 
     .countdown-title {
       font-family: 'Press Start 2P', monospace;
-      font-size: 10px;
-      color: var(--lavender);
+      font-size: 9px;
+      color: var(--text-muted);
       letter-spacing: 2px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: 12px;
     }
 
     .cd-box {
       background: rgba(9, 3, 17, 0.78);
-      border: 2px solid rgba(255, 140, 217, 0.4);
-      padding: 22px 10px;
+      border: 2px solid rgba(228, 193, 255, 0.32);
+      padding: 14px 6px;
     }
 
     .cd-num {
       display: block;
       font-family: 'Press Start 2P', monospace;
-      font-size: clamp(24px, 4.8vw, 42px);
-      color: var(--star-gold);
-      text-shadow: 3px 3px 0 #000;
-      margin-bottom: 10px;
+      font-size: clamp(18px, 3.2vw, 26px);
+      color: var(--pink-ribbon);
+      text-shadow: 2px 2px 0 #000, 0 0 12px rgba(255, 140, 217, 0.4);
+      margin-bottom: 8px;
     }
 
     .cd-label {
       font-family: 'Press Start 2P', monospace;
-      font-size: 10px;
+      font-size: 8px;
       color: var(--lavender);
       letter-spacing: 1px;
     }
@@ -315,19 +305,11 @@
     .countdown-done {
       display: none;
       font-family: 'Press Start 2P', monospace;
-      font-size: clamp(14px, 2.5vw, 22px);
+      font-size: clamp(12px, 2.2vw, 18px);
       line-height: 1.7;
-      color: var(--star-gold);
-      padding: 14px 8px;
-      text-shadow: 3px 3px 0 #000;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 34px;
+      color: var(--pink-ribbon);
+      padding: 10px 6px;
+      text-shadow: 2px 2px 0 #000;
     }
 
     .scroll-hint {
@@ -335,12 +317,12 @@
       font-size: 9px;
       color: var(--text-muted);
       text-decoration: none;
-      opacity: 0.8;
+      opacity: 0.85;
       letter-spacing: 1px;
     }
 
     .scroll-hint:hover {
-      color: var(--star-gold);
+      color: var(--pink-ribbon);
       opacity: 1;
     }
 
@@ -402,7 +384,7 @@
     .photo-tag {
       font-family: 'Press Start 2P', monospace;
       font-size: 9px;
-      color: var(--star-gold);
+      color: var(--pink-ribbon);
       margin-bottom: 8px;
       display: block;
     }
@@ -439,7 +421,7 @@
     }
 
     .pixel-list li span.bullet {
-      color: var(--star-gold);
+      color: var(--lavender);
       margin-right: 8px;
     }
 
@@ -507,7 +489,7 @@
     .letter-signoff {
       margin-top: 30px;
       text-align: right;
-      color: var(--star-gold);
+      color: var(--lavender);
       font-size: 26px;
     }
 
@@ -540,7 +522,7 @@
     .finale-box h2 {
       font-family: 'Press Start 2P', monospace;
       font-size: clamp(18px, 3.2vw, 26px);
-      color: var(--star-gold);
+      color: var(--moon-white);
       text-shadow: 3px 3px 0 #000;
       margin-bottom: 16px;
     }
@@ -549,6 +531,13 @@
       font-size: 24px;
       color: var(--lavender);
       margin-bottom: 28px;
+    }
+
+    .finale-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
     }
 
     /* ================= LIGHTBOX MODAL ================= */
@@ -583,7 +572,7 @@
     .lightbox-caption {
       padding: 14px 18px;
       font-size: 22px;
-      color: var(--star-gold);
+      color: var(--lavender);
       text-align: center;
       background: #140724;
     }
@@ -668,7 +657,7 @@
 
     @keyframes eqBounce {
       from { height: 4px; background: var(--lavender); }
-      to { height: 14px; background: var(--star-gold); }
+      to { height: 14px; background: var(--pink-ribbon); }
     }
 
     .player-controls {
@@ -693,7 +682,7 @@
 
     .player-status {
       font-size: 16px;
-      color: var(--star-gold);
+      color: var(--pink-ribbon);
       margin-left: auto;
     }
 
@@ -730,7 +719,7 @@
 
     .cat-btn {
       background: rgba(18, 6, 32, 0.92);
-      border: 2px solid rgba(255, 232, 133, 0.65);
+      border: 2px solid rgba(228, 193, 255, 0.65);
       padding: 8px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
       cursor: pointer;
@@ -755,7 +744,7 @@
       display: block;
       font-family: 'Press Start 2P', monospace;
       font-size: 7px;
-      color: var(--star-gold);
+      color: var(--lavender);
       text-align: center;
       margin-top: 4px;
     }
@@ -788,12 +777,11 @@
     <!-- ================= 1. GRAND HERO BANNER ================= -->
     <section id="hero">
       <div class="hero-inner">
-        <div class="hero-eyebrow">✦ GOODBYE 2026 • WELCOME TO OUR NEW YEAR ✦</div>
         <h1 class="hero-heading">HAPPY NEW YEAR</h1>
         <div class="hero-year">2027</div>
         <p class="hero-dedication">for pyari mew mew 🎀</p>
 
-        <!-- Grand Live Countdown to Jan 1, 2027 -->
+        <!-- Sleek Live Countdown to Jan 1, 2027 -->
         <div class="countdown-wrap">
           <div class="countdown-title">★ COUNTING DOWN TO 2027 ★</div>
 
@@ -819,18 +807,6 @@
           <div id="countdown-done" class="countdown-done">
             ★ IT'S 2027! HAPPY NEW YEAR PYARI MEW MEW 🎀 ★
           </div>
-        </div>
-
-        <div class="hero-actions">
-          <button class="pixel-btn pink" id="hero-fireworks-btn">
-            🎆 LAUNCH FIREWORKS
-          </button>
-          <button class="pixel-btn gold" id="hero-stars-btn">
-            🌠 SHOOTING STARS
-          </button>
-          <a href="#letter" class="pixel-btn">
-            💌 READ MY LETTER
-          </a>
         </div>
 
         <a href="#gallery" class="scroll-hint">↓ SCROLL TO EXPLORE ↓</a>
@@ -1034,10 +1010,10 @@
         <div class="y2k-window finale-box">
           <h2>✨ HERE'S TO 2027 ✨</h2>
           <p>
-            Make a wish under the pixel stars. Press a button below (or tap anywhere in this section) to fill the whole screen with fireworks and shooting stars for pyari mew mew 🎀
+            Make a wish under the pixel stars. Press a button below (or tap anywhere in this section) to fill the whole screen with grand fireworks and shooting stars for pyari mew mew 🎀
           </p>
-          <div class="hero-actions" style="margin-bottom: 0;">
-            <button class="pixel-btn gold" id="grand-finale-btn">
+          <div class="finale-actions">
+            <button class="pixel-btn lavender" id="grand-finale-btn">
               🎆 GRAND FINALE SHOW
             </button>
             <button class="pixel-btn pink" id="shooting-star-btn">
@@ -1103,9 +1079,9 @@
         <rect x="3" y="12" width="10" height="1" fill="#9d4edd"/>
         <rect x="6" y="3" width="1" height="2" fill="#ff8cd9"/>
         <rect x="9" y="3" width="1" height="2" fill="#ff8cd9"/>
-        <rect x="7" y="4" width="2" height="1" fill="#ffe885"/>
-        <rect x="4" y="7" width="2" height="2" fill="#ffe885"/>
-        <rect x="10" y="7" width="2" height="2" fill="#ffe885"/>
+        <rect x="7" y="4" width="2" height="1" fill="#e4c1ff"/>
+        <rect x="4" y="7" width="2" height="2" fill="#a8f5ff"/>
+        <rect x="10" y="7" width="2" height="2" fill="#a8f5ff"/>
         <rect x="5" y="7" width="1" height="1" fill="#ffffff"/>
         <rect x="11" y="7" width="1" height="1" fill="#ffffff"/>
         <rect x="3" y="9" width="1" height="1" fill="#ff8cd9"/>
@@ -1124,7 +1100,7 @@
 
   <script>
     /* =========================================================================
-       1. FULL-PAGE PIXEL ART SHOOTING STARS & FIREWORKS OVERLAY
+       1. GRAND, LONG-LASTING FULL-PAGE PIXEL SHOOTING STARS & FIREWORKS
        ========================================================================= */
     const canvas = document.getElementById('pixel-fx');
     const ctx = canvas.getContext('2d');
@@ -1136,7 +1112,7 @@
     let fireworks = [];
     let particles = [];
 
-    const COLORS = ['#ffe885', '#ff8cd9', '#e4c1ff', '#9bf6ff', '#ffffff', '#c77dff'];
+    const COLORS = ['#ff8cd9', '#e4c1ff', '#a8f5ff', '#ffffff', '#c77dff', '#ff5ec4', '#7cf7ff'];
 
     function snap(val) {
       return Math.floor(val / PIXEL) * PIXEL;
@@ -1153,60 +1129,84 @@
     function spawnShootingStar() {
       const fromRight = Math.random() > 0.2;
       const startX = fromRight
-        ? width * 0.25 + Math.random() * width * 0.8
-        : Math.random() * width * 0.6;
-      const startY = Math.random() * height * 0.45;
-      const speed = 7 + Math.random() * 5;
+        ? width * 0.3 + Math.random() * width * 0.75
+        : Math.random() * width * 0.45;
+      const startY = Math.random() * height * 0.42;
+      const speed = 5.5 + Math.random() * 4;
       shootingStars.push({
         x: startX,
         y: startY,
         vx: fromRight ? -speed : speed,
-        vy: speed * 0.48,
+        vy: speed * 0.42,
         trail: [],
-        maxTrail: 16,
-        color: Math.random() > 0.4 ? '#ffe885' : '#ff8cd9',
-        life: 70
+        maxTrail: 28, // Long, sweeping pixel tail
+        color: Math.random() > 0.45 ? '#ff8cd9' : '#a8f5ff',
+        life: 130 // Lasts much longer across the screen
       });
     }
 
     function launchFirework(targetX, targetY) {
-      const x = targetX ?? (width * 0.12 + Math.random() * width * 0.76);
-      const y = targetY ?? (height * 0.14 + Math.random() * height * 0.42);
+      const x = targetX ?? (width * 0.1 + Math.random() * width * 0.8);
+      const y = targetY ?? (height * 0.12 + Math.random() * height * 0.42);
       fireworks.push({
         x,
         y: height + 10,
         targetY: y,
-        vy: -(11 + Math.random() * 4.5),
+        vy: -(10 + Math.random() * 4),
+        trail: [],
         color: COLORS[Math.floor(Math.random() * COLORS.length)]
       });
     }
 
     function explodeFirework(x, y, baseColor) {
-      const count = 36;
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.2);
-        const speed = 2.2 + Math.random() * 5.8;
+      const accentColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+
+      // Outer grand ring
+      const outerCount = 52;
+      for (let i = 0; i < outerCount; i++) {
+        const angle = (Math.PI * 2 * i) / outerCount + (Math.random() * 0.16);
+        const speed = 3.2 + Math.random() * 5.2;
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          color: Math.random() > 0.35 ? baseColor : COLORS[Math.floor(Math.random() * COLORS.length)],
-          life: 44 + Math.floor(Math.random() * 24),
-          maxLife: 68
+          trail: [],
+          color: Math.random() > 0.3 ? baseColor : accentColor,
+          life: 95 + Math.floor(Math.random() * 45),
+          maxLife: 140,
+          twinkle: Math.random() > 0.5
+        });
+      }
+
+      // Inner shimmering ring
+      const innerCount = 24;
+      for (let i = 0; i < innerCount; i++) {
+        const angle = (Math.PI * 2 * i) / innerCount + (Math.random() * 0.25);
+        const speed = 1.4 + Math.random() * 2.4;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          trail: [],
+          color: '#ffffff',
+          life: 75 + Math.floor(Math.random() * 35),
+          maxLife: 110,
+          twinkle: true
         });
       }
     }
 
-    function launchFireworkShow(bursts = 8) {
+    function launchFireworkShow(bursts = 16) {
       for (let i = 0; i < bursts; i++) {
-        setTimeout(() => launchFirework(), i * 220);
+        setTimeout(() => launchFirework(), i * 320);
       }
     }
 
-    function launchShootingStarShower(count = 10) {
+    function launchShootingStarShower(count = 14) {
       for (let i = 0; i < count; i++) {
-        setTimeout(spawnShootingStar, i * 170);
+        setTimeout(spawnShootingStar, i * 240);
       }
     }
 
@@ -1218,7 +1218,7 @@
     function animateFX() {
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Pixel shooting stars
+      // 1. Grand pixel shooting stars
       for (let i = shootingStars.length - 1; i >= 0; i--) {
         const st = shootingStars[i];
         st.trail.push({ x: st.x, y: st.y });
@@ -1230,26 +1230,42 @@
         for (let j = 0; j < st.trail.length; j++) {
           const pt = st.trail[j];
           const ratio = (j + 1) / st.trail.length;
-          ctx.globalAlpha = ratio * 0.95;
-          ctx.fillStyle = j === st.trail.length - 1 ? '#ffffff' : st.color;
-          const sz = j > st.trail.length - 4 ? PIXEL * 2 : PIXEL;
+          ctx.globalAlpha = ratio * Math.min(1, st.life / 25);
+          ctx.fillStyle = j > st.trail.length - 3 ? '#ffffff' : st.color;
+          const sz = j > st.trail.length - 5 ? PIXEL * 2 : PIXEL;
           ctx.fillRect(snap(pt.x), snap(pt.y), sz, sz);
         }
 
-        if (st.life <= 0 || st.x < -60 || st.x > width + 60 || st.y > height + 60) {
+        // Crisp pixel cross head
+        const head = st.trail[st.trail.length - 1];
+        if (head) {
+          ctx.globalAlpha = Math.min(1, st.life / 25);
+          ctx.fillStyle = '#ffffff';
+          const hx = snap(head.x);
+          const hy = snap(head.y);
+          ctx.fillRect(hx - PIXEL, hy, PIXEL * 4, PIXEL);
+          ctx.fillRect(hx, hy - PIXEL, PIXEL, PIXEL * 4);
+        }
+
+        if (st.life <= 0 || st.x < -100 || st.x > width + 100 || st.y > height + 100) {
           shootingStars.splice(i, 1);
         }
       }
 
-      // 2. Rising pixel firework rockets
+      // 2. Rising pixel firework rockets with glowing tails
       for (let i = fireworks.length - 1; i >= 0; i--) {
         const fw = fireworks[i];
+        fw.trail.push({ x: fw.x, y: fw.y });
+        if (fw.trail.length > 8) fw.trail.shift();
         fw.y += fw.vy;
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(snap(fw.x), snap(fw.y), PIXEL * 2, PIXEL * 2);
-        ctx.fillStyle = fw.color;
-        ctx.fillRect(snap(fw.x), snap(fw.y + PIXEL * 2), PIXEL, PIXEL * 3);
+
+        for (let j = 0; j < fw.trail.length; j++) {
+          const pt = fw.trail[j];
+          ctx.globalAlpha = (j + 1) / fw.trail.length;
+          ctx.fillStyle = j === fw.trail.length - 1 ? '#ffffff' : fw.color;
+          const sz = j === fw.trail.length - 1 ? PIXEL * 2 : PIXEL;
+          ctx.fillRect(snap(pt.x), snap(pt.y), sz, sz);
+        }
 
         if (fw.y <= fw.targetY) {
           explodeFirework(fw.x, fw.y, fw.color);
@@ -1257,18 +1273,33 @@
         }
       }
 
-      // 3. Pixel firework particles
+      // 3. Long-lasting shimmering firework particles
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > 5) p.trail.shift();
+
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.085;
-        p.vx *= 0.985;
+        p.vy += 0.042; // Gentle gravity so bursts float longer
+        p.vx *= 0.988;
+        p.vy *= 0.988;
         p.life--;
 
-        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        const fade = Math.max(0, p.life / p.maxLife);
+        const flicker = p.twinkle && p.life < 45 ? (p.life % 4 < 2 ? 0.35 : 1) : 1;
+
+        // Soft pixel trail
+        for (let j = 0; j < p.trail.length - 1; j++) {
+          const pt = p.trail[j];
+          ctx.globalAlpha = fade * 0.45 * ((j + 1) / p.trail.length);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(snap(pt.x), snap(pt.y), PIXEL, PIXEL);
+        }
+
+        ctx.globalAlpha = fade * flicker;
         ctx.fillStyle = p.color;
-        const sz = p.life > 22 ? PIXEL * 2 : PIXEL;
+        const sz = p.life > 38 ? PIXEL * 2 : PIXEL;
         ctx.fillRect(snap(p.x), snap(p.y), sz, sz);
 
         if (p.life <= 0) particles.splice(i, 1);
@@ -1295,8 +1326,8 @@
         document.getElementById('countdown-done').style.display = 'block';
         if (!celebratedMidnight) {
           celebratedMidnight = true;
-          launchFireworkShow(12);
-          launchShootingStarShower(8);
+          launchFireworkShow(18);
+          launchShootingStarShower(10);
         }
         return;
       }
@@ -1315,23 +1346,17 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Trigger full-page fireworks & shooting stars from Hero & Finale buttons
-    document.getElementById('hero-fireworks-btn').addEventListener('click', () => {
-      launchFireworkShow(8);
-      launchShootingStarShower(4);
-    });
-    document.getElementById('hero-stars-btn').addEventListener('click', () => {
-      launchShootingStarShower(10);
-    });
+    // Grand Finale & Shooting Star Shower Buttons
     document.getElementById('grand-finale-btn').addEventListener('click', () => {
-      launchFireworkShow(14);
-      launchShootingStarShower(6);
-    });
-    document.getElementById('shooting-star-btn').addEventListener('click', () => {
-      launchShootingStarShower(12);
+      launchFireworkShow(18);
+      launchShootingStarShower(8);
     });
 
-    // Click anywhere in Finale to launch a firework at that spot
+    document.getElementById('shooting-star-btn').addEventListener('click', () => {
+      launchShootingStarShower(16);
+    });
+
+    // Click anywhere in Finale to launch a grand firework at that spot
     document.getElementById('finale').addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
       launchFirework(e.clientX, Math.min(e.clientY, window.innerHeight * 0.65));
