@@ -830,7 +830,7 @@
           </div>
         </div>
 
-        <!-- ===== EDIT HERE: PHOTO CAPTIONS FOR pic1.jpg TO pic5.jpg ===== -->
+        <!-- ===== EDIT HERE: PHOTO CAPTIONS FOR pic1.jpg TO pic6.jpg ===== -->
         <div class="gallery-grid">
           <article class="photo-card" data-src="pic1.jpg" data-caption="[EDIT CAPTION 1: Add your favorite memory for pic1.jpg here!]">
             <div class="photo-frame">
@@ -876,7 +876,7 @@
             </div>
           </article>
 
-         <article class="photo-card" data-src="pic5.jpg" data-caption="[EDIT CAPTION 5: Add your cute caption for pic5.jpg here!]">
+          <article class="photo-card" data-src="pic5.jpg" data-caption="[EDIT CAPTION 5: Add your cute caption for pic5.jpg here!]">
             <div class="photo-frame">
               <img src="pic5.jpg" alt="Memory 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="photo-fallback">🎀 Upload <strong>pic5.jpg</strong> to root folder</div>
@@ -897,8 +897,8 @@
               <p>[EDIT CAPTION 6: Add your cute caption for pic6.jpg here!]</p>
             </div>
           </article>
-        </div> <!-- closes gallery-grid -->
-      </div> <!-- closes container -->
+        </div>
+      </div>
     </section>
 
     <!-- ================= 3. 2026 MEMORIES & 2027 WISHES ================= -->
@@ -1150,9 +1150,9 @@
         vx: fromRight ? -speed : speed,
         vy: speed * 0.42,
         trail: [],
-        maxTrail: 28, // Long, sweeping pixel tail
+        maxTrail: 28,
         color: Math.random() > 0.45 ? '#ff8cd9' : '#a8f5ff',
-        life: 130 // Lasts much longer across the screen
+        life: 130
       });
     }
 
@@ -1247,7 +1247,6 @@
           ctx.fillRect(snap(pt.x), snap(pt.y), sz, sz);
         }
 
-        // Crisp pixel cross head
         const head = st.trail[st.trail.length - 1];
         if (head) {
           ctx.globalAlpha = Math.min(1, st.life / 25);
@@ -1292,7 +1291,7 @@
 
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.042; // Gentle gravity so bursts float longer
+        p.vy += 0.042;
         p.vx *= 0.988;
         p.vy *= 0.988;
         p.life--;
@@ -1300,7 +1299,6 @@
         const fade = Math.max(0, p.life / p.maxLife);
         const flicker = p.twinkle && p.life < 45 ? (p.life % 4 < 2 ? 0.35 : 1) : 1;
 
-        // Soft pixel trail
         for (let j = 0; j < p.trail.length - 1; j++) {
           const pt = p.trail[j];
           ctx.globalAlpha = fade * 0.45 * ((j + 1) / p.trail.length);
