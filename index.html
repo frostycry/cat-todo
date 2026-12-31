@@ -326,7 +326,7 @@
       opacity: 1;
     }
 
-    /* ================= 2. PIXEL PHOTO GALLERY ================= */
+    /* ================= 2. PIXEL PHOTO & VIDEO GALLERY ================= */
     #gallery {
       background: linear-gradient(180deg, #0b0316 0%, #140624 100%);
       border-bottom: 2px solid rgba(183, 124, 255, 0.16);
@@ -347,6 +347,10 @@
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
+    .photo-card.video-card {
+      cursor: default;
+    }
+
     .photo-card:hover {
       transform: translateY(-4px);
       border-color: var(--pink-ribbon);
@@ -362,7 +366,8 @@
       justify-content: center;
     }
 
-    .photo-frame img {
+    .photo-frame img,
+    .photo-frame video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -394,16 +399,98 @@
       color: var(--text-main);
     }
 
-    /* ================= 3. 2026 MEMORIES & 2027 WISHES ================= */
-    #memories {
-      background: linear-gradient(180deg, #140624 0%, #0d0419 100%);
+    /* ================= 2B. JOURNAL SCROLL (3D CIRCULAR CAROUSEL) ================= */
+    #journal-scroll {
+      background: linear-gradient(180deg, #140624 0%, #0e041b 100%);
+      border-bottom: 2px solid rgba(183, 124, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      perspective: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px auto 10px;
+    }
+
+    .carousel-ring {
+      position: relative;
+      width: 190px;
+      height: 240px;
+      transform-style: preserve-3d;
+      animation: spinCircle 34s linear infinite;
+    }
+
+    .carousel-stage:hover .carousel-ring {
+      animation-play-state: paused;
+    }
+
+    @keyframes spinCircle {
+      from {
+        transform: rotateX(-6deg) rotateY(0deg);
+      }
+      to {
+        transform: rotateX(-6deg) rotateY(360deg);
+      }
+    }
+
+    .carousel-item {
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--purple-soft);
+      background: #120622;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      cursor: pointer;
+      transform: rotateY(calc(var(--i) * 36deg)) translateZ(360px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .carousel-item:hover {
+      border-color: var(--pink-ribbon);
+      box-shadow: 0 0 22px rgba(255, 140, 217, 0.5);
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-badge {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 5px 8px;
+      background: rgba(12, 4, 24, 0.82);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: var(--lavender);
+      text-align: center;
+    }
+
+    .carousel-hint {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    /* ================= 3. 2027 WISHES ONLY ================= */
+    #wishes {
+      background: linear-gradient(180deg, #0e041b 0%, #0d0419 100%);
       border-bottom: 2px solid rgba(183, 124, 255, 0.16);
     }
 
-    .split-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 28px;
+    .wishes-window {
+      max-width: 720px;
+      margin: 0 auto;
     }
 
     .pixel-list {
@@ -753,6 +840,16 @@
       .countdown-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .carousel-stage {
+        height: 290px;
+      }
+      .carousel-ring {
+        width: 130px;
+        height: 170px;
+      }
+      .carousel-item {
+        transform: rotateY(calc(var(--i) * 36deg)) translateZ(230px);
+      }
       .letter-content {
         padding: 24px 20px;
         font-size: 22px;
@@ -813,7 +910,7 @@
       </div>
     </section>
 
-    <!-- ================= 2. PIXEL PHOTO GALLERY ================= -->
+    <!-- ================= 2. PIXEL PHOTO & VIDEO GALLERY ================= -->
     <section id="gallery">
       <div class="container">
         <div class="section-heading">
@@ -830,83 +927,272 @@
           </div>
         </div>
 
-        <!-- ===== EDIT HERE: PHOTO CAPTIONS FOR pic1.jpg TO pic6.jpg ===== -->
+        <!-- ===== EDIT HERE: 17 PHOTOS (pic1.jpg–pic17.jpg) + 1 VIDEO (video1.mp4) ===== -->
         <div class="gallery-grid">
-          <article class="photo-card" data-src="pic1.jpg" data-caption="[EDIT CAPTION 1: Add your favorite memory for pic1.jpg here!]">
+          <article class="photo-card" data-src="pic1.jpg" data-caption="[EDIT CAPTION 1: Add your memory for pic1.jpg here!]">
             <div class="photo-frame">
               <img src="pic1.jpg" alt="Memory 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="photo-fallback">🎀 Upload <strong>pic1.jpg</strong> to root folder</div>
             </div>
             <div class="photo-caption">
               <span class="photo-tag">PIC 01 ★</span>
-              <p>[EDIT CAPTION 1: Add your favorite memory for pic1.jpg here!]</p>
+              <p>[EDIT CAPTION 1: Add your memory for pic1.jpg here!]</p>
             </div>
           </article>
 
-          <article class="photo-card" data-src="pic2.jpg" data-caption="[EDIT CAPTION 2: Add your cute caption for pic2.jpg here!]">
+          <article class="photo-card" data-src="pic2.jpg" data-caption="[EDIT CAPTION 2: Add your memory for pic2.jpg here!]">
             <div class="photo-frame">
               <img src="pic2.jpg" alt="Memory 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="photo-fallback">🎀 Upload <strong>pic2.jpg</strong> to root folder</div>
             </div>
             <div class="photo-caption">
               <span class="photo-tag">PIC 02 ★</span>
-              <p>[EDIT CAPTION 2: Add your cute caption for pic2.jpg here!]</p>
+              <p>[EDIT CAPTION 2: Add your memory for pic2.jpg here!]</p>
             </div>
           </article>
 
-          <article class="photo-card" data-src="pic3.jpg" data-caption="[EDIT CAPTION 3: Add your cute caption for pic3.jpg here!]">
+          <article class="photo-card" data-src="pic3.jpg" data-caption="[EDIT CAPTION 3: Add your memory for pic3.jpg here!]">
             <div class="photo-frame">
               <img src="pic3.jpg" alt="Memory 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="photo-fallback">🎀 Upload <strong>pic3.jpg</strong> to root folder</div>
             </div>
             <div class="photo-caption">
               <span class="photo-tag">PIC 03 ★</span>
-              <p>[EDIT CAPTION 3: Add your cute caption for pic3.jpg here!]</p>
+              <p>[EDIT CAPTION 3: Add your memory for pic3.jpg here!]</p>
             </div>
           </article>
 
-          <article class="photo-card" data-src="pic4.jpg" data-caption="[EDIT CAPTION 4: Add your cute caption for pic4.jpg here!]">
+          <article class="photo-card" data-src="pic4.jpg" data-caption="[EDIT CAPTION 4: Add your memory for pic4.jpg here!]">
             <div class="photo-frame">
               <img src="pic4.jpg" alt="Memory 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="photo-fallback">🎀 Upload <strong>pic4.jpg</strong> to root folder</div>
             </div>
             <div class="photo-caption">
               <span class="photo-tag">PIC 04 ★</span>
-              <p>[EDIT CAPTION 4: Add your cute caption for pic4.jpg here!]</p>
+              <p>[EDIT CAPTION 4: Add your memory for pic4.jpg here!]</p>
             </div>
           </article>
 
-          <article class="photo-card" data-src="pic5.jpg" data-caption="[EDIT CAPTION 5: Add your cute caption for pic5.jpg here!]">
+          <article class="photo-card" data-src="pic5.jpg" data-caption="[EDIT CAPTION 5: Add your memory for pic5.jpg here!]">
             <div class="photo-frame">
               <img src="pic5.jpg" alt="Memory 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="photo-fallback">🎀 Upload <strong>pic5.jpg</strong> to root folder</div>
             </div>
             <div class="photo-caption">
               <span class="photo-tag">PIC 05 ★</span>
-              <p>[EDIT CAPTION 5: Add your cute caption for pic5.jpg here!]</p>
+              <p>[EDIT CAPTION 5: Add your memory for pic5.jpg here!]</p>
             </div>
           </article>
 
-          <article class="photo-card" data-src="pic6.jpg" data-caption="[EDIT CAPTION 6: Add your cute caption for pic6.jpg here!]">
+          <article class="photo-card" data-src="pic6.jpg" data-caption="[EDIT CAPTION 6: Add your memory for pic6.jpg here!]">
             <div class="photo-frame">
               <img src="pic6.jpg" alt="Memory 6" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div class="photo-fallback">🎀 Upload <strong>pic6.jpg</strong> to root folder</div>
             </div>
             <div class="photo-caption">
               <span class="photo-tag">PIC 06 ★</span>
-              <p>[EDIT CAPTION 6: Add your cute caption for pic6.jpg here!]</p>
+              <p>[EDIT CAPTION 6: Add your memory for pic6.jpg here!]</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-src="pic7.jpg" data-caption="[EDIT CAPTION 7: Add your memory for pic7.jpg here!]">
+            <div class="photo-frame">
+              <img src="pic7.jpg" alt="Memory 7" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback">🎀 Upload <strong>pic7.jpg</strong> to root folder</div>
+            </div>
+            <div class="photo-caption">
+              <span class="photo-tag">PIC 07 ★</span>
+              <p>[EDIT CAPTION 7: Add your memory for pic7.jpg here!]</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-src="pic8.jpg" data-caption="[EDIT CAPTION 8: Add your memory for pic8.jpg here!]">
+            <div class="photo-frame">
+              <img src="pic8.jpg" alt="Memory 8" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback">🎀 Upload <strong>pic8.jpg</strong> to root folder</div>
+            </div>
+            <div class="photo-caption">
+              <span class="photo-tag">PIC 08 ★</span>
+              <p>[EDIT CAPTION 8: Add your memory for pic8.jpg here!]</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-src="pic9.jpg" data-caption="[EDIT CAPTION 9: Add your memory for pic9.jpg here!]">
+            <div class="photo-frame">
+              <img src="pic9.jpg" alt="Memory 9" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback">🎀 Upload <strong>pic9.jpg</strong> to root folder</div>
+            </div>
+            <div class="photo-caption">
+              <span class="photo-tag">PIC 09 ★</span>
+              <p>[EDIT CAPTION 9: Add your memory for pic9.jpg here!]</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-src="pic10.jpg" data-caption="[EDIT CAPTION 10: Add your memory for pic10.jpg here!]">
+            <div class="photo-frame">
+              <img src="pic10.jpg" alt="Memory 10" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback">🎀 Upload <strong>pic10.jpg</strong> to root folder</div>
+            </div>
+            <div class="photo-caption">
+              <span class="photo-tag">PIC 10 ★</span>
+              <p>[EDIT CAPTION 10: Add your memory for pic10.jpg here!]</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-src="pic11.jpg" data-caption="[EDIT CAPTION 11: Add your memory for pic11.jpg here!]">
+            <div class="photo-frame">
+              <img src="pic11.jpg" alt="Memory 11" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback">🎀 Upload <strong>pic11.jpg</strong> to root folder</div>
+            </div>
+            <div class="photo-caption">
+              <span class="photo-tag">PIC 11 ★</span>
+              <p>[EDIT CAPTION 11: Add your memory for pic11.jpg here!]</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-src="pic12.jpg" data-caption="[EDIT CAPTION 12: Add your memory for pic12.jpg here!]">
+            <div class="photo-frame">
+              <img src="pic12.jpg" alt="Memory 12" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback">🎀 Upload <strong>pic12.jpg</strong> to root folder</div>
+            </div>
+            <div class="photo-caption">
+              <span class="photo-tag">PIC 12 ★</span>
+              <p>[EDIT CAPTION 12: Add your memory for pic12.jpg here!]</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-src="pic13.jpg" data-caption="[EDIT CAPTION 13: Add your memory for pic13.jpg here!]">
+            <div class="photo-frame">
+              <img src="pic13.jpg" alt="Memory 13" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback">🎀 Upload <strong>pic13.jpg</strong> to root folder</div>
+            </div>
+            <div class="photo-caption">
+              <span class="photo-tag">PIC 13 ★</span>
+              <p>[EDIT CAPTION 13: Add your memory for pic13.jpg here!]</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-src="pic14.jpg" data-caption="[EDIT CAPTION 14: Add your memory for pic14.jpg here!]">
+            <div class="photo-frame">
+              <img src="pic14.jpg" alt="Memory 14" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback">🎀 Upload <strong>pic14.jpg</strong> to root folder</div>
+            </div>
+            <div class="photo-caption">
+              <span class="photo-tag">PIC 14 ★</span>
+              <p>[EDIT CAPTION 14: Add your memory for pic14.jpg here!]</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-src="pic15.jpg" data-caption="[EDIT CAPTION 15: Add your memory for pic15.jpg here!]">
+            <div class="photo-frame">
+              <img src="pic15.jpg" alt="Memory 15" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback">🎀 Upload <strong>pic15.jpg</strong> to root folder</div>
+            </div>
+            <div class="photo-caption">
+              <span class="photo-tag">PIC 15 ★</span>
+              <p>[EDIT CAPTION 15: Add your memory for pic15.jpg here!]</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-src="pic16.jpg" data-caption="[EDIT CAPTION 16: Add your memory for pic16.jpg here!]">
+            <div class="photo-frame">
+              <img src="pic16.jpg" alt="Memory 16" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback">🎀 Upload <strong>pic16.jpg</strong> to root folder</div>
+            </div>
+            <div class="photo-caption">
+              <span class="photo-tag">PIC 16 ★</span>
+              <p>[EDIT CAPTION 16: Add your memory for pic16.jpg here!]</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-src="pic17.jpg" data-caption="[EDIT CAPTION 17: Add your memory for pic17.jpg here!]">
+            <div class="photo-frame">
+              <img src="pic17.jpg" alt="Memory 17" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback">🎀 Upload <strong>pic17.jpg</strong> to root folder</div>
+            </div>
+            <div class="photo-caption">
+              <span class="photo-tag">PIC 17 ★</span>
+              <p>[EDIT CAPTION 17: Add your memory for pic17.jpg here!]</p>
+            </div>
+          </article>
+
+          <!-- 1 Video in the same grid (video1.mp4) -->
+          <article class="photo-card video-card">
+            <div class="photo-frame">
+              <video src="video1.mp4" controls playsinline preload="metadata"></video>
+            </div>
+            <div class="photo-caption">
+              <span class="photo-tag">VIDEO 01 🎬</span>
+              <p>[EDIT VIDEO CAPTION: Add your caption for video1.mp4 here!]</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= 3. 2026 MEMORIES & 2027 WISHES ================= -->
-    <section id="memories">
+    <!-- ================= 2B. JOURNAL SCROLL (3D CIRCULAR CAROUSEL) ================= -->
+    <section id="journal-scroll">
       <div class="container">
         <div class="section-heading">
-          <h2>★ 2026 MEMORIES &amp; 2027 WISHES ★</h2>
-          <p>Everything we loved &amp; everything we're wishing for ✨</p>
+          <h2>★ JOURNAL SCROLL ★</h2>
+          <p>Hover to pause • Click any page to zoom in ✨</p>
+        </div>
+
+        <!-- carousel1.jpg to carousel10.jpg animated in a 3D circle -->
+        <div class="carousel-stage">
+          <div class="carousel-ring">
+            <div class="carousel-item" style="--i: 0;" data-src="carousel1.jpg" data-caption="Journal Scroll — Page 01">
+              <img src="carousel1.jpg" alt="Journal 1" />
+              <span class="carousel-badge">01</span>
+            </div>
+            <div class="carousel-item" style="--i: 1;" data-src="carousel2.jpg" data-caption="Journal Scroll — Page 02">
+              <img src="carousel2.jpg" alt="Journal 2" />
+              <span class="carousel-badge">02</span>
+            </div>
+            <div class="carousel-item" style="--i: 2;" data-src="carousel3.jpg" data-caption="Journal Scroll — Page 03">
+              <img src="carousel3.jpg" alt="Journal 3" />
+              <span class="carousel-badge">03</span>
+            </div>
+            <div class="carousel-item" style="--i: 3;" data-src="carousel4.jpg" data-caption="Journal Scroll — Page 04">
+              <img src="carousel4.jpg" alt="Journal 4" />
+              <span class="carousel-badge">04</span>
+            </div>
+            <div class="carousel-item" style="--i: 4;" data-src="carousel5.jpg" data-caption="Journal Scroll — Page 05">
+              <img src="carousel5.jpg" alt="Journal 5" />
+              <span class="carousel-badge">05</span>
+            </div>
+            <div class="carousel-item" style="--i: 5;" data-src="carousel6.jpg" data-caption="Journal Scroll — Page 06">
+              <img src="carousel6.jpg" alt="Journal 6" />
+              <span class="carousel-badge">06</span>
+            </div>
+            <div class="carousel-item" style="--i: 6;" data-src="carousel7.jpg" data-caption="Journal Scroll — Page 07">
+              <img src="carousel7.jpg" alt="Journal 7" />
+              <span class="carousel-badge">07</span>
+            </div>
+            <div class="carousel-item" style="--i: 7;" data-src="carousel8.jpg" data-caption="Journal Scroll — Page 08">
+              <img src="carousel8.jpg" alt="Journal 8" />
+              <span class="carousel-badge">08</span>
+            </div>
+            <div class="carousel-item" style="--i: 8;" data-src="carousel9.jpg" data-caption="Journal Scroll — Page 09">
+              <img src="carousel9.jpg" alt="Journal 9" />
+              <span class="carousel-badge">09</span>
+            </div>
+            <div class="carousel-item" style="--i: 9;" data-src="carousel10.jpg" data-caption="Journal Scroll — Page 10">
+              <img src="carousel10.jpg" alt="Journal 10" />
+              <span class="carousel-badge">10</span>
+            </div>
+          </div>
+        </div>
+        <p class="carousel-hint">🎀 Spinning through our favorite journal moments 🎀</p>
+      </div>
+    </section>
+
+    <!-- ================= 3. 2027 WISHES ================= -->
+    <section id="wishes">
+      <div class="container">
+        <div class="section-heading">
+          <h2>★ 2027 WISHES ★</h2>
+          <p>Everything we're wishing for in the new year ✨</p>
         </div>
 
         <!-- Visible Pixel Art Showcase: pixelart3.jpg -->
@@ -918,51 +1204,30 @@
           </div>
         </div>
 
-        <div class="split-grid">
-          <!-- 2026 Memories -->
-          <div class="y2k-window">
-            <div class="window-bar">
-              <span>🌙 2026_MEMORIES.TXT</span>
-              <div class="window-dots"><span></span><span></span></div>
-            </div>
-            <div class="window-body">
-              <!-- ===== EDIT HERE: 2026 MEMORIES ===== -->
-              <ul class="pixel-list">
-                <li><span class="bullet">✦</span>[EDIT MEMORY 1: Our favorite moment together in 2026]</li>
-                <li><span class="bullet">✦</span>[EDIT MEMORY 2: A silly laugh or inside joke we'll never forget]</li>
-                <li><span class="bullet">✦</span>[EDIT MEMORY 3: A cozy date, call, or late-night talk]</li>
-                <li><span class="bullet">✦</span>[EDIT MEMORY 4: Something that made me super proud of you]</li>
-                <li><span class="bullet">✦</span>[EDIT MEMORY 5: Every single day getting to love you 🎀]</li>
-              </ul>
-            </div>
+        <div class="y2k-window wishes-window">
+          <div class="window-bar">
+            <span>⭐ 2027_WISHES.EXE</span>
+            <div class="window-dots"><span></span><span></span></div>
           </div>
+          <div class="window-body">
+            <!-- ===== EDIT HERE: 2027 WISHES ===== -->
+            <ul class="pixel-list" id="wishes-list">
+              <li><span class="bullet">🎀</span>[EDIT WISH 1: More adventures, trips, and stargazing together]</li>
+              <li><span class="bullet">🎀</span>[EDIT WISH 2: Endless happiness, health, and peace for you]</li>
+              <li><span class="bullet">🎀</span>[EDIT WISH 3: All your 2027 dreams coming true effortlessly]</li>
+              <li><span class="bullet">🎀</span>[EDIT WISH 4: Even more cute photos, music, and cozy nights]</li>
+            </ul>
 
-          <!-- 2027 Wishes -->
-          <div class="y2k-window">
-            <div class="window-bar">
-              <span>⭐ 2027_WISHES.EXE</span>
-              <div class="window-dots"><span></span><span></span></div>
-            </div>
-            <div class="window-body">
-              <!-- ===== EDIT HERE: 2027 WISHES ===== -->
-              <ul class="pixel-list" id="wishes-list">
-                <li><span class="bullet">🎀</span>[EDIT WISH 1: More adventures, trips, and stargazing together]</li>
-                <li><span class="bullet">🎀</span>[EDIT WISH 2: Endless happiness, health, and peace for you]</li>
-                <li><span class="bullet">🎀</span>[EDIT WISH 3: All your 2027 dreams coming true effortlessly]</li>
-                <li><span class="bullet">🎀</span>[EDIT WISH 4: Even more cute photos, music, and cozy nights]</li>
-              </ul>
-
-              <form class="wish-form" id="wish-form">
-                <input
-                  type="text"
-                  id="wish-input"
-                  class="wish-input"
-                  placeholder="Add a new 2027 wish..."
-                  maxlength="120"
-                />
-                <button type="submit" class="pixel-btn pink">+ WISH</button>
-              </form>
-            </div>
+            <form class="wish-form" id="wish-form">
+              <input
+                type="text"
+                id="wish-input"
+                class="wish-input"
+                placeholder="Add a new 2027 wish..."
+                maxlength="120"
+              />
+              <button type="submit" class="pixel-btn pink">+ WISH</button>
+            </form>
           </div>
         </div>
       </div>
@@ -1372,16 +1637,16 @@
     });
 
     /* =========================================================================
-       3. PHOTO GALLERY LIGHTBOX
+       3. PHOTO GALLERY & JOURNAL SCROLL LIGHTBOX
        ========================================================================= */
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxCaption = document.getElementById('lightbox-caption');
 
-    document.querySelectorAll('.photo-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        lightboxImg.src = card.dataset.src;
-        lightboxCaption.textContent = card.dataset.caption;
+    document.querySelectorAll('.photo-card:not(.video-card), .carousel-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        lightboxImg.src = item.dataset.src;
+        lightboxCaption.textContent = item.dataset.caption;
         lightbox.classList.add('open');
       });
     });
